@@ -60,9 +60,7 @@ Ensure.Value(101).Between(0, 100);
 ```csharp
 // throws ArgumentException
 Ensure.Argument(0).In(new[] { 1, 2, 3 });                
-Ensure.Argument("h").In("hello");                
 // throws InvalidOperationException
-Ensure.Value(0).In(new[] { 1, 2, 3 }); 
 Ensure.Value(99).In(Enum.GetValues(typeof(DayOfWeek)));  
 ```
 ## Collections
