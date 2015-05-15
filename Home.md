@@ -23,7 +23,7 @@ Ensure.Argument(() => bar).NotNull();
 // throws InvalidOperationException
 Ensure.Value(bar).NotNull();    
 ```
-## Ensuring not equals
+## Ensuring not equal
 ```csharp
 // throws ArgumentException
 Ensure.Argument(0).Not(0);         
@@ -56,19 +56,19 @@ Ensure.Argument(0).Between(1, 100);
 // Inclusive (0 <= x <= 100), throws InvalidOperationException         
 Ensure.Value(101).Between(0, 100);     
 ```
-## Inclusion
-```csharp
-// throws ArgumentException
-Ensure.Argument(0).In(new[] { 1, 2, 3 });                
-// throws InvalidOperationException
-Ensure.Value(99).In(Enum.GetValues(typeof(DayOfWeek)));  
-```
 ## Collections
 ```csharp
 // throws ArgumentException
 Ensure.Argument(new int[0]).NotEmpty();   
 // throws InvalidOperationException         
 Ensure.Value(Enumerable.Empty<int>()).NotEmpty();  
+```
+## Collection inclusion
+```csharp
+// throws ArgumentException
+Ensure.Argument(0).In(new[] { 1, 2, 3 });                
+// throws InvalidOperationException
+Ensure.Value("foo").In(new[] { "bar", "baz" });  
 ```
 ## Strings
 ```csharp
@@ -89,7 +89,7 @@ Ensure.Value("foo").Matches("^oo");
 Ensure.Value("foo").DoesNotMatch(new Regex("^f.o"));
 Ensure.Value("foo").DoesNotMatch("^f.o");
 ```
-## Custom conditions
+## Arbitrary conditions
 ```csharp
 // throws ArgumentException
 Ensure.Argument(42).Satisfies(x => x == 6 * 9 );   
@@ -98,7 +98,7 @@ Ensure.Value("foo").Satisfies(x => x.Length == 5);
 ```
 ## Custom exceptions
 ```csharp
-// throws ArgumentNullExceptionwith with Message = "foo"
+// throws ArgumentNullException with Message = "foo"
 Ensure.Argument(new int?()).NotNull("foo");  
 // throws InvalidOperationException with Message = "bar"
 Ensure.Value(1).Not(1, "bar");               
@@ -112,4 +112,60 @@ Ensure.Argument("foo")
   .NotNull()
   .DoesNotMatch("[0-9]", "Should not contain numeric characters")
   .GreaterThanOrEqualTo("aardvark", s => new SamuelJohnsonException(s)); 
+```
+## Extending
+The library can be extended consistently in your own project by implementing the following extension method signatures:
+```csharp
+public static Ensurable<T> MyCondition<T>(
+    this Ensurable<T> ensurable, 
+    string exceptionMessage = null) 
+
+public static Ensurable<T> MyCondition<T>(
+    this Ensurable<T> ensurable, 
+    Func<Ensurable<T>, Exception> exceptionFactory) 
+```
+See the following section (Enums) for a full example.
+
+## Enums
+Specific enum validation is not included in the library due to the problem of adequately enforcing the generic constraint at compile time. Validation can only currently be done with something like the following:
+```csharp
+// throws InvalidOperationException
+Ensure.Value((DayOfWeek)99).In(Enum.GetValues(typeof(DayOfWeek)).Cast<DayOfWeek>())
+```
+Enum support can be added to your own project if desired by implementing something like the following:
+```csharp
+public static class EnumExtensions
+{
+    public static Ensurable<T> DefinedEnum<T>(
+        this Ensurable<T> ensurable, string message = null) 
+            where T : struct, IComparable, IConvertible, IFormattable
+    {
+        EnsureGenericIsEnum(ensurable);
+        return ensurable.Satisfies(x => Enum.IsDefined(typeof(T), (T)ensurable), 
+            message ?? string.Format("{0} is not a value of enum {1}.", 
+                ensurable, typeof(T)));
+    }
+
+    public static Ensurable<T> DefinedEnum<T>(
+        this Ensurable<T> ensurable, Func<Ensurable<T>, Exception> exceptionFactory) 
+            where T : struct, IComparable, IConvertible, IFormattable
+    {
+        EnsureGenericIsEnum(ensurable);
+        return ensurable.Satisfies(x => Enum.IsDefined(typeof (T), (T)ensurable), 
+            exceptionFactory);
+    }
+
+    static void EnsureGenericIsEnum<T>(Ensurable<T> ensurable)
+    {
+        ensurable.Satisfies(x => typeof(Enum).IsAssignableFrom(typeof(T)),
+            string.Format("Type {0} is not an enum.", typeof(T))); 
+    }
+} 
+```
+Which would provide the following validations: 
+```csharp
+// throws ArgumentException
+Ensure.Argument((DayOfWeek)99).DefinedEnum();
+// throws InvalidOperationException         
+Ensure.Value((DayOfWeek)99).DefinedEnum();
 ```
