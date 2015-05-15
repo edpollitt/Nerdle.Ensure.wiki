@@ -104,12 +104,12 @@ Ensure.Argument(new int?()).NotNull("foo");
 Ensure.Value(1).Not(1, "bar");               
 
 // throws CustomException with Message "5"
-Ensure.Argument(5).GreaterThan(6, x => new CustomException(x.ToString())); 
+Ensure.Argument(5).LessThan(4, x => new CustomException(x.ToString())); 
 ```
 ## Chaining
 ```csharp
 Ensure.Argument("foo")
-    .NotNull()
-    .DoesNotMatch("[0-9]", "Should not contain numeric characters")
-    .GreaterThanOrEqualTo("aardvark", s => new SamuelJohnsonException(s)); 
+  .NotNull()
+  .DoesNotMatch("[0-9]", "Should not contain numeric characters")
+  .GreaterThanOrEqualTo("aardvark", s => new SamuelJohnsonException(s)); 
 ```
