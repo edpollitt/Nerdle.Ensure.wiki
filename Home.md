@@ -130,28 +130,33 @@ See the following section (Enums) for a full example.
 Specific enum validation is not included in the library due to the problem of adequately enforcing the generic constraint at compile time. Validation can only currently be done with something like the following:
 ```csharp
 // throws InvalidOperationException
-Ensure.Value((DayOfWeek)99).In(Enum.GetValues(typeof(DayOfWeek)).Cast<DayOfWeek>())
+Ensure.Value((DayOfWeek)99).In(
+    Enum.GetValues(typeof(DayOfWeek)).Cast<DayOfWeek>())
 ```
 Enum support can be added to your own project if desired by implementing something like the following:
 ```csharp
 public static class EnumExtensions
 {
     public static Ensurable<T> DefinedEnum<T>(
-        this Ensurable<T> ensurable, string message = null) 
+        this Ensurable<T> ensurable, 
+        string message = null) 
             where T : struct, IComparable, IConvertible, IFormattable
     {
         EnsureGenericIsEnum(ensurable);
-        return ensurable.Satisfies(x => Enum.IsDefined(typeof(T), (T)ensurable), 
+        return ensurable.Satisfies(x => 
+                       Enum.IsDefined(typeof(T), (T)ensurable), 
             message ?? string.Format("{0} is not a value of enum {1}.", 
                 ensurable, typeof(T)));
     }
 
     public static Ensurable<T> DefinedEnum<T>(
-        this Ensurable<T> ensurable, Func<Ensurable<T>, Exception> exceptionFactory) 
+        this Ensurable<T> ensurable, 
+        Func<Ensurable<T>, Exception> exceptionFactory) 
             where T : struct, IComparable, IConvertible, IFormattable
     {
         EnsureGenericIsEnum(ensurable);
-        return ensurable.Satisfies(x => Enum.IsDefined(typeof (T), (T)ensurable), 
+        return ensurable.Satisfies(x => 
+                       Enum.IsDefined(typeof (T), (T)ensurable), 
             exceptionFactory);
     }
 
