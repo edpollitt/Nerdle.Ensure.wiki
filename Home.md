@@ -3,87 +3,110 @@
 ```csharp
 public void Foo(Bar bar)
 {
-    Ensure.Argument(bar).NotNull();   // throws ArgumentNullException
+    // throws ArgumentNullException
+    Ensure.Argument(bar).NotNull();   
 }
 ```
 #### Specifying the argument name
 ```csharp
-Ensure.Argument(bar, "bar").NotNull();  // throws ArgumentNullException with ParamName = "bar"
+// throws ArgumentNullException with ParamName = "bar"
+Ensure.Argument(bar, "bar").NotNull();  
 ```
 #### Using an expression
 _Note that this overload should be avoided in performance critical scenarios_
 ```csharp
-Ensure.Argument(() => bar).NotNull();   // throws ArgumentNullException with ParamName = "bar"
+// throws ArgumentNullException with ParamName = "bar"
+Ensure.Argument(() => bar).NotNull();   
 ```
 ## Ensuring other (non-argument) values
 ```csharp
-Ensure.Value(bar).NotNull();    // throws InvalidOperationException
+// throws InvalidOperationException
+Ensure.Value(bar).NotNull();    
 ```
 ## Ensuring not equals
 ```csharp
-Ensure.Argument(0).Not(0);         // throws ArgumentException
-Ensure.Value("foo").Not("foo");    // throws InvalidOperationException
+// throws ArgumentException
+Ensure.Argument(0).Not(0);         
+// throws InvalidOperationException
+Ensure.Value("foo").Not("foo");    
 ```
 ## Ensuring not default
 ```csharp
-Ensure.Argument(Guid.Empty).NotDefault();      // throws ArgumentException
-Ensure.Value(DateTime.MinValue).NotDefault();  // throws InvalidOperationException
+// throws ArgumentException
+Ensure.Argument(Guid.Empty).NotDefault();
+// throws InvalidOperationException      
+Ensure.Value(DateTime.MinValue).NotDefault();  
 ```
 ## Comparables
 ```csharp
-Ensure.Argument(1).GreaterThan(10);          // throws ArgumentOutOfRangeException
-Ensure.Argument(1).GreaterThanOrEqualTo(10); // throws ArgumentOutOfRangeException
-Ensure.Argument(10).LessThan(1);             // throws ArgumentOutOfRangeException
-Ensure.Argument(10).LessThanOrEqualTo(1);    // throws ArgumentOutOfRangeException
+// throws ArgumentOutOfRangeException
+Ensure.Argument(1).GreaterThan(10);          
+Ensure.Argument(1).GreaterThanOrEqualTo(10); 
+Ensure.Argument(10).LessThan(1);             
+Ensure.Argument(10).LessThanOrEqualTo(1);    
 
-Ensure.Value(1).GreaterThan(10);             // throws InvalidOperationException
-Ensure.Value(1).GreaterThanOrEqualTo(10);    // throws InvalidOperationException
-Ensure.Value(10).LessThan(1);                // throws InvalidOperationException
-Ensure.Value(10).LessThanOrEqualTo(1);       // throws InvalidOperationException
+// throws InvalidOperationException
+Ensure.Value(1).GreaterThan(10);             
+Ensure.Value(1).GreaterThanOrEqualTo(10);    
+Ensure.Value(10).LessThan(1);                
+Ensure.Value(10).LessThanOrEqualTo(1);       
 
-// Inclusive between (0 <= bar <= 100)
-Ensure.Argument(0).Between(1, 100)          // throws ArgumentOutOfRangeException
-Ensure.Value(101).Between(0, 100);          // throws InvalidOperationException
+// Inclusive (0 <= x <= 100), throws ArgumentOutOfRangeException
+Ensure.Argument(0).Between(1, 100);  
+// Inclusive (0 <= x <= 100), throws InvalidOperationException         
+Ensure.Value(101).Between(0, 100);     
 ```
 ## Inclusion
 ```csharp
-Ensure.Argument(0).In(new[] { 1, 2, 3 });                // throws ArgumentException
-Ensure.Value(99).In(Enum.GetValues(typeof(DayOfWeek)));  // throws InvalidOperationException
+// throws ArgumentException
+Ensure.Argument(0).In(new[] { 1, 2, 3 });                
+Ensure.Argument("h").In("hello");                
+// throws InvalidOperationException
+Ensure.Value(0).In(new[] { 1, 2, 3 }); 
+Ensure.Value(99).In(Enum.GetValues(typeof(DayOfWeek)));  
 ```
 ## Collections
 ```csharp
-Ensure.Argument(new int[0]).NotEmpty();            // throws ArgumentException
-Ensure.Value(Enumerable.Empty<int>()).NotEmpty();  // throws InvalidOperationException
+// throws ArgumentException
+Ensure.Argument(new int[0]).NotEmpty();   
+// throws InvalidOperationException         
+Ensure.Value(Enumerable.Empty<int>()).NotEmpty();  
 ```
 ## Strings
 ```csharp
-Ensure.Argument("   ").NotBlank();      // throws ArgumentException
-Ensure.Value((string)null).NotBlank();  // throws InvalidOperationException
+// throws ArgumentException
+Ensure.Argument("   ").NotBlank();
+// throws InvalidOperationException   
+Ensure.Value((string)null).NotBlank();
 
-Ensure.Argument("foo").Matches(new Regex("^oo"));  // throws ArgumentException
-Ensure.Value("foo").Matches(new Regex("^oo"));     // throws InvalidOperationException
-
-Ensure.Argument("foo").Matches("^oo");  // throws ArgumentException
-Ensure.Value("foo").Matches("^oo");     // throws InvalidOperationException
-
-Ensure.Argument("foo").DoesNotMatch(new Regex("^f.o"));  // throws ArgumentException
-Ensure.Value("foo").DoesNotMatch(new Regex("^f.o"));     // throws InvalidOperationException
-
-Ensure.Argument("foo").DoesNotMatch("^f.o");  // throws ArgumentException
-Ensure.Value("foo").DoesNotMatch("^f.o");     // throws InvalidOperationException
+// throws ArgumentException
+Ensure.Argument("foo").Matches(new Regex("^oo"));
+Ensure.Argument("foo").Matches("^oo");  
+Ensure.Argument("foo").DoesNotMatch(new Regex("^f.o")); 
+Ensure.Argument("foo").DoesNotMatch("^f.o");
+   
+// throws InvalidOperationException   
+Ensure.Value("foo").Matches(new Regex("^oo"));     
+Ensure.Value("foo").Matches("^oo");     
+Ensure.Value("foo").DoesNotMatch(new Regex("^f.o"));
+Ensure.Value("foo").DoesNotMatch("^f.o");
 ```
 ## Custom conditions
 ```csharp
-Ensure.Argument(42).Satisfies(x => x == 6 * 9 );   // throws ArgumentException
-Ensure.Value("foo").Satisfies(x => x.Length == 5); // throws InvalidOperationException
+// throws ArgumentException
+Ensure.Argument(42).Satisfies(x => x == 6 * 9 );   
+// throws InvalidOperationException
+Ensure.Value("foo").Satisfies(x => x.Length == 5); 
 ```
 ## Custom exceptions
 ```csharp
-Ensure.Argument(new int?()).NotNull("foo");  // throws ArgumentNullExceptionwith with Message = "foo"
-Ensure.Value(1).Not(1, "bar");               // throws InvalidOperationException with Message = "bar"
+// throws ArgumentNullExceptionwith with Message = "foo"
+Ensure.Argument(new int?()).NotNull("foo");  
+// throws InvalidOperationException with Message = "bar"
+Ensure.Value(1).Not(1, "bar");               
 
-Ensure.Argument(5).GreaterThan(6, 
-    x => new ApplicationException(x.ToString())); // throws ApplicationException with Message "5"
+// throws CustomException with Message "5"
+Ensure.Argument(5).GreaterThan(6, x => new CustomException(x.ToString())); 
 ```
 ## Chaining
 ```csharp
