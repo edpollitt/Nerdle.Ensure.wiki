@@ -156,7 +156,7 @@ public static class EnumExtensions
     {
         EnsureGenericIsEnum(ensurable);
         return ensurable.Satisfies(x => 
-                       Enum.IsDefined(typeof (T), (T)ensurable), 
+                       Enum.IsDefined(typeof(T), (T)ensurable), 
             exceptionFactory);
     }
 
