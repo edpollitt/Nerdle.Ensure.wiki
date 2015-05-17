@@ -103,7 +103,7 @@ Ensure.Argument(new int?()).NotNull("foo");
 // throws InvalidOperationException with Message = "bar"
 Ensure.Value(1).Not(1, "bar");               
 
-// throws CustomException with Message "5"
+// throws CustomException with Message = "5"
 Ensure.Argument(5).LessThan(4, x => new CustomException(x.ToString())); 
 ```
 ## Chaining
