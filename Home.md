@@ -1,3 +1,7 @@
+## Installation
+```csharp
+Install-Package Nerdle.Ensure
+```
 ## Ensuring arguments
 #### Simplest use
 ```csharp
