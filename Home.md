@@ -149,8 +149,8 @@ public static class EnumExtensions
     {
         EnsureGenericIsEnum(ensurable);
         return ensurable.Satisfies(x => 
-                       Enum.IsDefined(typeof(T), (T)ensurable), 
-            message ?? string.Format("{0} is not a value of enum {1}.", 
+            Enum.IsDefined(typeof(T), (T)ensurable), message ?? 
+            string.Format("{0} is not a defined value of {1}.", 
                 ensurable, typeof(T)));
     }
 
@@ -175,7 +175,7 @@ public static class EnumExtensions
 Which would provide validations like the following: 
 ```csharp
 // throws ArgumentException with Message = 
-//   "99 is not a valid value of System.DayOfWeek."
+//   "99 is not a defined value of System.DayOfWeek."
 Ensure.Argument((DayOfWeek)99).DefinedEnum();
 // throws InvalidOperationException with Message = "foo"
 Ensure.Value((DayOfWeek)99).DefinedEnum("foo");
