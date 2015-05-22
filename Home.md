@@ -108,7 +108,8 @@ Ensure.Argument(new int?()).NotNull("foo");
 Ensure.Value(1).Not(1, "bar");               
 
 // throws CustomException with Message = "Value is 5"
-Ensure.Argument(5).LessThan(4, x => new CustomException("Value is " + x)); 
+Ensure.Argument(5).LessThan(4, 
+           x => new CustomException("Value is " + x)); 
 ```
 ## Chaining
 ```csharp
