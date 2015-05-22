@@ -172,10 +172,13 @@ public static class EnumExtensions
     }
 } 
 ```
-Which would provide the following validations: 
+Which would provide validations like the following: 
 ```csharp
-// throws ArgumentException
+// throws ArgumentException with Message = 
+//   "99 is not a valid value of System.DayOfWeek."
 Ensure.Argument((DayOfWeek)99).DefinedEnum();
-// throws InvalidOperationException         
-Ensure.Value((DayOfWeek)99).DefinedEnum();
+// throws InvalidOperationException with Message = "foo"
+Ensure.Value((DayOfWeek)99).DefinedEnum("foo");
+// throws CustomException
+Ensure.Value((DayOfWeek)99).DefinedEnum(_ => new CustomException);
 ```
