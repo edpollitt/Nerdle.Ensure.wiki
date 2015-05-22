@@ -46,14 +46,14 @@ Ensure.Value(DateTime.MinValue).NotDefault();
 // throws ArgumentOutOfRangeException
 Ensure.Argument(1).GreaterThan(10);          
 Ensure.Argument(1).GreaterThanOrEqualTo(10); 
-Ensure.Argument(10).LessThan(1);             
+Ensure.Argument(2).LessThan(1);             
 Ensure.Argument(10).LessThanOrEqualTo(1);    
 
 // throws InvalidOperationException
-Ensure.Value(1).GreaterThan(10);             
-Ensure.Value(1).GreaterThanOrEqualTo(10);    
-Ensure.Value(10).LessThan(1);                
-Ensure.Value(10).LessThanOrEqualTo(1);       
+Ensure.Value(1).GreaterThan(2);             
+Ensure.Value(1).GreaterThanOrEqualTo(2);    
+Ensure.Value(2).LessThan(1);                
+Ensure.Value(2).LessThanOrEqualTo(1);       
 
 // Inclusive (0 <= x <= 100), throws ArgumentOutOfRangeException
 Ensure.Argument(0).Between(1, 100);  
@@ -107,8 +107,8 @@ Ensure.Argument(new int?()).NotNull("foo");
 // throws InvalidOperationException with Message = "bar"
 Ensure.Value(1).Not(1, "bar");               
 
-// throws CustomException with Message = "5"
-Ensure.Argument(5).LessThan(4, x => new CustomException(x.ToString())); 
+// throws CustomException with Message = "Value is 5"
+Ensure.Argument(5).LessThan(4, x => new CustomException("Value is " + x)); 
 ```
 ## Chaining
 ```csharp
