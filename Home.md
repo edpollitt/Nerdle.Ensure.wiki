@@ -132,13 +132,13 @@ public static Ensurable<T> MyCondition<T>(
 See the following section (Enums) for a full example.
 
 ## Enums
-Specific enum validation is not included in the library due to the problem of adequately enforcing the generic constraint at compile time. Validation can only currently be done with something like the following:
+Specific enum validation is not included in the library due to the problem of adequately enforcing the generic constraint at compile time. Validation could be done with something like the following:
 ```csharp
 // throws InvalidOperationException
 Ensure.Value((DayOfWeek)99).In(
     Enum.GetValues(typeof(DayOfWeek)).Cast<DayOfWeek>())
 ```
-Enum support can be added to your own project if desired by implementing something like the following:
+An example of how enum support could be added to your own project if desired would be to implement something like the following:
 ```csharp
 public static class EnumExtensions
 {
