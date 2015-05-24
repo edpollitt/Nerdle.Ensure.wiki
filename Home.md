@@ -180,5 +180,5 @@ Ensure.Argument((DayOfWeek)99).DefinedEnum();
 // throws InvalidOperationException with Message = "foo"
 Ensure.Value((DayOfWeek)99).DefinedEnum("foo");
 // throws CustomException
-Ensure.Value((DayOfWeek)99).DefinedEnum(_ => new CustomException);
+Ensure.Value((DayOfWeek)99).DefinedEnum(_ => new CustomException());
 ```
