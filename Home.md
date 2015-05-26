@@ -47,7 +47,7 @@ Ensure.Value(DateTime.MinValue).NotDefault();
 Ensure.Argument(1).GreaterThan(10);          
 Ensure.Argument(1).GreaterThanOrEqualTo(10); 
 Ensure.Argument(2).LessThan(1);             
-Ensure.Argument(10).LessThanOrEqualTo(1);    
+Ensure.Argument(2).LessThanOrEqualTo(1);    
 
 // throws InvalidOperationException
 Ensure.Value(1).GreaterThan(2);             
@@ -103,9 +103,11 @@ Ensure.Value("foo").Satisfies(x => x.Length == 5);
 ## Custom exceptions
 ```csharp
 // throws ArgumentNullException with Message = "foo"
-Ensure.Argument(new int?()).NotNull("foo");  
-// throws InvalidOperationException with Message = "bar"
-Ensure.Value(1).Not(1, "bar");               
+Ensure.Argument((string)null).NotNull("foo");  
+// throws ArgumentOutOfRangeException with Message = "bar"
+Ensure.Argument(2).Between(0, 1, "bar");  
+// throws InvalidOperationException with Message = "baz"
+Ensure.Value(1).Not(1, "baz");               
 
 // throws CustomException with Message = "Value is 5"
 Ensure.Argument(5).LessThan(4, 
