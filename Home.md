@@ -120,6 +120,7 @@ Ensure.Argument("foo")
   .DoesNotMatch("[0-9]", "Should not contain numeric characters")
   .GreaterThanOrEqualTo("aardvark", s => new SamuelJohnsonException(s)); 
 ```
+_NotNull should in general always be chained before other conditions to avoid null reference exceptions being thrown from within the library when evaluating other conditions_
 ## Extending
 The library can be extended consistently in your own project by implementing the following extension method signatures:
 ```csharp
