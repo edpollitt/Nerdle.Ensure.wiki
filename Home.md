@@ -77,9 +77,9 @@ Ensure.ValueOf("foo").In(new[] { "bar", "baz" });
 ## Strings
 ```csharp
 // throws ArgumentException
-Ensure.Argument("   ").HasContent();
+Ensure.Argument("   ").NotBlank();
 // throws InvalidOperationException   
-Ensure.ValueOf((string)null).HasContent();
+Ensure.ValueOf((string)null).NotBlank();
 
 // throws ArgumentException
 Ensure.Argument("foo").Matches(new Regex("^oo"));
