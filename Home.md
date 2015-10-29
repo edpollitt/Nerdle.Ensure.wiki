@@ -15,6 +15,8 @@ public void Foo(Bar bar)
 ```csharp
 // throws ArgumentNullException with ParamName = "bar"
 Ensure.Argument(bar, "bar").NotNull();  
+// in C# 6.0 ...
+Ensure.Argument(bar, nameof(bar)).NotNull();  
 ```
 #### Using an expression
 _Note that this overload should be avoided in performance critical scenarios_
